@@ -1,0 +1,31 @@
+CREATE DATABASE IF NOT EXISTS academia_db;
+USE academia_db;
+
+CREATE TABLE plans(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100),
+ price DECIMAL(10,2),
+ duration_months INT,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE members(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ plan_id INT,
+ full_name VARCHAR(150),
+ email VARCHAR(150),
+ phone VARCHAR(30),
+ joined_date DATE,
+ notes TEXT,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(plan_id) REFERENCES plans(id)
+);
+
+CREATE TABLE users(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ username VARCHAR(80) UNIQUE,
+ password_hash VARCHAR(255),
+ name VARCHAR(150),
+ role VARCHAR(50),
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
